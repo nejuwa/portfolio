@@ -716,7 +716,10 @@ export default function App() {
         }}
       >
         <div className="col">
-          <div className="status-pill">Full-Stack &amp; UI/Frontend Developer · @nejuwa</div>
+          <div className="hero-badges">
+            <span className="open-badge"><i className="pulse-dot" />Open to work</span>
+            <span className="status-pill">Full-Stack &amp; Backend Developer</span>
+          </div>
           <h1>
             <span className="gradient-name">Nejat Mussa</span>
           </h1>
