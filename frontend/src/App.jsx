@@ -888,7 +888,7 @@ export default function App() {
         {/* 3D Rotating Projects Carousel WITH LIVE DEMO IMAGE LINK + BOX-FITTED IMAGES + HOVER / ACTIVE EFFECTS */}
         <section id="projects" className="sheet-section">
           <div className="eyebrow">Selected Work</div>
-          <h2>3D Project Showcase</h2>
+          <h2>Project Showcase</h2>
           <div className="project-summary">
             <span className="project-total">{N} Project{N === 1 ? '' : 's'}</span>
             <div className="project-cats">
