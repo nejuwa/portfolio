@@ -404,6 +404,10 @@ export default function App() {
     message: ''
   });
   const [contactStatus, setContactStatus] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isNarrow, setIsNarrow] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
+  );
 
   const canvasRef = useRef(null);
   const materialsRef = useRef({});
@@ -421,6 +425,28 @@ export default function App() {
       materialsRef.current.starMat.color.setHex(tokens.starColor);
     }
   }, [themeKey]);
+
+  // Track mobile breakpoint for carousel sizing + close drawer on resize/Escape
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = (e) => {
+      setIsNarrow(e.matches);
+      if (!e.matches) setMenuOpen(false);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
 
   // Subtle scale/recede effect on Page 1 as Page 2 slides up over it
   useEffect(() => {
@@ -622,7 +648,9 @@ export default function App() {
     acc[p.category] = (acc[p.category] || 0) + 1;
     return acc;
   }, {});
-  const radius = Math.round(150 / Math.tan(Math.PI / N)) + 60;
+  const radius = isNarrow
+    ? Math.round(95 / Math.tan(Math.PI / N)) + 30
+    : Math.round(150 / Math.tan(Math.PI / N)) + 60;
   const currentProject = projects[curIndex] || projects[0];
 
   const rotateCarousel = (dir) => {
@@ -652,7 +680,9 @@ export default function App() {
           <button className="nav-item" onClick={() => scrollToSection('certificates')}>Credentials</button>
           <button className="nav-item" onClick={() => scrollToSection('contact')}>Contact</button>
           <button className="nav-item" onClick={() => setResumeOpen(true)}>Resume</button>
+        </div>
 
+        <div className="nav-right">
           <div className="theme-switcher" role="group" aria-label="Light and Dark Theme Switcher">
             <button
               type="button"
@@ -703,8 +733,30 @@ export default function App() {
               </svg>
             </button>
           </div>
+
+          <button
+            type="button"
+            className="nav-burger"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            <span /><span /><span />
+          </button>
         </div>
       </nav>
+
+      {/* Mobile navigation drawer */}
+      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu">
+        <button className="mobile-link" onClick={() => { scrollToSection('profile'); setMenuOpen(false); }}>Profile</button>
+        <button className="mobile-link" onClick={() => { scrollToSection('skills'); setMenuOpen(false); }}>Skills</button>
+        <button className="mobile-link" onClick={() => { scrollToSection('projects'); setMenuOpen(false); }}>Projects</button>
+        <button className="mobile-link" onClick={() => { scrollToSection('journey'); setMenuOpen(false); }}>Journey</button>
+        <button className="mobile-link" onClick={() => { scrollToSection('certificates'); setMenuOpen(false); }}>Credentials</button>
+        <button className="mobile-link" onClick={() => { scrollToSection('contact'); setMenuOpen(false); }}>Contact</button>
+        <button className="mobile-link mobile-link-cta" onClick={() => { setResumeOpen(true); setMenuOpen(false); }}>Resume</button>
+      </div>
 
       {/* PAGE 1: Sticky 3D Interactive Dashboard Entry */}
       <header

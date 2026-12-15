@@ -192,6 +192,109 @@ nav {
   box-shadow: 0 4px 12px var(--accent-glow);
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Hamburger button — hidden on desktop, shown ≤768px */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav-burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--text-primary);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile navigation drawer */
+.mobile-menu {
+  position: fixed;
+  top: 65px;
+  left: 0;
+  right: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 5vw 22px;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(-12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobile-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font: 600 15px 'Source Serif 4', serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mobile-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.mobile-link-cta {
+  margin-top: 8px;
+  background: var(--gradient-hero);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.mobile-link-cta:hover {
+  background: var(--accent-hover);
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    PAGE 1: STICKY 3D INTERACTIVE DASHBOARD ENTRY
    ========================================================================== */
@@ -1247,5 +1350,97 @@ footer.site-footer {
     width: 230px;
     height: 310px;
     margin: -155px 0 0 -115px;
+  }
+}
+/* ==========================================================================
+   MOBILE RESPONSIVE LAYOUT (≤768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 5vw;
+  }
+
+  /* Hide desktop link row; hamburger takes over */
+  .nav-links {
+    display: none;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  /* Stack hero content tighter */
+  .dashboard-stage {
+    padding: 96px 5vw 56px;
+    min-height: 100svh;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .sheet-section {
+    padding: 64px 5vw 48px;
+  }
+
+  /* Project showcase: stack info panel above carousel */
+  .stage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .info {
+    width: 100%;
+    flex: none;
+    padding: 24px;
+  }
+
+  .info h3 {
+    font-size: 22px;
+  }
+
+  .ringwrap {
+    width: 100%;
+    height: 400px;
+    flex: none;
+    perspective: 1000px;
+  }
+
+  .ring {
+    width: 240px;
+    height: 320px;
+    margin: -160px 0 0 -120px;
+  }
+
+  .slab-overlay {
+    padding: 44px 14px 14px;
+  }
+
+  .slab h4 {
+    font-size: 17px;
+  }
+
+  /* Tighter cards on small screens */
+  .legal-card,
+  .contact-card {
+    padding: 24px;
+  }
+
+  .skill-card {
+    padding: 20px;
+  }
+
+  .cert {
+    padding: 18px;
+  }
+
+  .modal-box {
+    padding: 22px;
+    max-height: 92vh;
   }
 }
